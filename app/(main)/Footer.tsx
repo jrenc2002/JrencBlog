@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: 共享导航、访问量与订阅统计。
+ * [OUTPUT]: 页脚链接与订阅区，独立页面直接打开。
+ * [POS]: 保持导航顺序与顶栏一致。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { count, isNotNull } from 'drizzle-orm'
 import Link from 'next/link'
 import React from 'react'
@@ -22,19 +28,20 @@ function NavLink({
   href: string
   children: React.ReactNode
 }) {
+  const ItemLink = href.endsWith('.html') ? 'a' : Link
   return (
-    <Link
+    <ItemLink
       href={href}
       className="transition hover:text-lime-500 dark:hover:text-lime-400"
     >
       {children}
-    </Link>
+    </ItemLink>
   )
 }
 
 function Links() {
   return (
-    <nav className="flex gap-6 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+    <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 whitespace-nowrap text-sm font-medium text-zinc-800 dark:text-zinc-200">
       {navigationItems.map(({ href, text }) => (
         <NavLink key={href} href={href}>
           {text}

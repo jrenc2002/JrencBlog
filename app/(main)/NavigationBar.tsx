@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: 站内链接清单、当前路由与弹出菜单。
+ * [OUTPUT]: 桌面和手机共用导航，独立 HTML 由浏览器直接加载。
+ * [POS]: 普通站内路由保留客户端切换，年鉴独立运行。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 'use client'
 
 import { Popover, type PopoverProps, Transition } from '@headlessui/react'
@@ -17,10 +23,11 @@ function NavItem({
   children: React.ReactNode
 }) {
   const isActive = usePathname() === href
+  const ItemLink = href.endsWith('.html') ? 'a' : Link
 
   return (
     <li>
-      <Link
+      <ItemLink
         href={href}
         className={clsxm(
           'relative block whitespace-nowrap px-3 py-2 transition',
@@ -36,7 +43,7 @@ function NavItem({
             layoutId="active-nav-item"
           />
         )}
-      </Link>
+      </ItemLink>
     </li>
   )
 }
@@ -99,7 +106,11 @@ function MobileNavItem({
 }) {
   return (
     <li>
-      <Popover.Button as={Link} href={href} className="block py-2">
+      <Popover.Button
+        as={href.endsWith('.html') ? 'a' : Link}
+        href={href}
+        className="block py-2"
+      >
         {children}
       </Popover.Button>
     </li>
